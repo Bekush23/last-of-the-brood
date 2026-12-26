@@ -445,6 +445,42 @@
   @media (max-width: 760px) and (min-height: 501px) { #dashHint { top: 32%; } }
   @media (max-height: 500px) { #dashHint { top: 74%; left: 40%; font-size: 38px; } #countdown { font-size: 84px; } }
   @media (prefers-reduced-motion: reduce) { body.playing #dashHint.go { animation: none; } #touchBtns #tbAct.hint { animation: none; box-shadow: 0 0 0 8px rgba(253,224,71,.5); } }
+
+  /* ---------- Стик: body.touch — есть сенсорный экран, body.lefty — стик справа ---------- */
+  #stick { display: none; position: absolute; z-index: 14; left: calc(20px + env(safe-area-inset-left)); bottom: calc(20px + env(safe-area-inset-bottom)); width: 120px; height: 120px; border-radius: 50%; pointer-events: none;
+           border: 2px solid rgba(226,238,255,.75); background: radial-gradient(circle, rgba(10,16,28,.12) 40%, rgba(10,16,28,.5)); opacity: .42; }
+  #stick i { position: absolute; left: 50%; top: 50%; width: 44%; height: 44%; margin: -22% 0 0 -22%; border-radius: 50%; background: rgba(226,238,255,.8); box-shadow: 0 2px 10px rgba(0,0,0,.45); }
+  body.touch.playing #stick { display: block; } body.lefty #stick { left: auto; right: calc(20px + env(safe-area-inset-right)); }
+  body.touch #stick.on { left: 0; right: auto; top: 0; bottom: auto; opacity: .85; will-change: transform; }
+  body.playing.finale #stick { display: none; }
+  #phSide { display: none; } body.touch #phSide { display: block; }
+  body.touch.playing #stage { touch-action: none; } body.touch.playing { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; } body.touch.playing input { -webkit-user-select: text; user-select: text; }
+  body.touch.playing .obox { touch-action: pan-y; }
+  body.touch.playing #touchBtns { display: flex; right: calc(16px + env(safe-area-inset-right)); pointer-events: none; } body.touch #touchBtns button { pointer-events: auto; -webkit-user-select: none; user-select: none; }
+  body.touch.playing.lefty #touchBtns { right: auto; left: calc(16px + env(safe-area-inset-left)); flex-direction: row-reverse; }
+  /* сообщения — под верхней панелью (--msg и --msg2 считает Stick.layout), низ экрана — для больших пальцев */
+  body.touch.playing #tutor { top: var(--msg, 80px); bottom: auto; left: 50%; right: auto; transform: translateX(-50%); width: min(470px, calc(100% - 24px)); pointer-events: none; } body.touch #tutorSkip { pointer-events: auto; }
+  body.touch.playing #toasts { top: var(--msg2, 80px); bottom: auto; } body.touch.tutor .ph-keys { display: none; }
+  body.touch.playing #minimap { left: auto; right: calc(16px + env(safe-area-inset-right)); bottom: calc(114px + env(safe-area-inset-bottom)); } body.touch.playing.lefty #minimap { right: auto; left: calc(16px + env(safe-area-inset-left)); }
+  body.touch.playing.menu #saga { display: none; }
+  @media (max-width: 760px), (max-height: 500px) { body.touch.playing #saga { top: var(--msg2, 80px); bottom: auto !important; } }
+  @media (max-height: 500px) { body.touch.menu #tutor, body.touch.menu #toasts { visibility: hidden; } body.touch.playing #touchBtns { bottom: calc(14px + env(safe-area-inset-bottom)); } body.touch.playing #minimap { bottom: calc(100px + env(safe-area-inset-bottom)); } }
+  @media (max-width: 360px) { #stick { left: calc(6px + env(safe-area-inset-left)); } body.lefty #stick { right: calc(6px + env(safe-area-inset-right)); } body.touch.playing #touchBtns { gap: 6px; right: 8px; } body.touch.playing.lefty #touchBtns { left: 8px; } body.touch #touchBtns button { width: 78px; height: 78px; } }
+  @media (min-width: 761px) and (min-height: 501px) {
+    body.touch #playerHud { top: calc(12px + env(safe-area-inset-top)); } body.touch.playing #tutor { left: 286px; right: 12px; transform: none; width: auto; max-width: 470px; margin: 0 auto; } body.touch #phMenu { min-width: 44px; min-height: 40px; } body.touch .ph-btns button { min-height: 40px; }
+  }
+  @media (min-width: 700px) and (min-height: 700px) {
+    #stick { width: 150px; height: 150px; left: calc(28px + env(safe-area-inset-left)); bottom: max(28px, calc(18px + env(safe-area-inset-bottom))); } body.lefty #stick { right: calc(28px + env(safe-area-inset-right)); }
+    body.touch.playing #touchBtns { gap: 18px; right: max(28px, calc(14px + env(safe-area-inset-right))); bottom: max(28px, calc(14px + env(safe-area-inset-bottom))); } body.touch.playing.lefty #touchBtns { left: max(28px, calc(14px + env(safe-area-inset-left))); }
+    body.touch #touchBtns button { width: 108px; height: 108px; font-size: 15px; } body.touch #touchBtns b { font-size: 36px; } body.touch #tbMate { font-size: 50px !important; }
+    body.touch.playing #minimap { bottom: calc(154px + env(safe-area-inset-bottom)); }
+  }
+  /* обучение: стик показывает движение сам, пока игрок не поплыл */
+  .ministick { flex: none; position: relative; width: 46px; height: 46px; border-radius: 50%; border: 2px solid #fde047; } #tutorText .ministick u { position: absolute; left: 13px; top: 13px; width: 16px; height: 16px; border-radius: 50%; background: #fde047; animation: miniDemo 3s ease-in-out infinite; }
+  body.swim #stick:not(.on) { opacity: .95; border-color: #fde047; } body.swim #stick:not(.on) i { background: #fde047; animation: stickDemo 3s ease-in-out infinite; } body.swim #stick:not(.on) i::after { content: '👆'; position: absolute; left: 50%; top: 45%; font-size: 40px; font-style: normal; line-height: 1; transform: translateX(-45%); }
+  @keyframes stickDemo { 0%, 100% { transform: none; } 20%, 32% { transform: translate(85%, 0); } 48%, 58% { transform: translate(0, -85%); } 74%, 84% { transform: translate(-85%, 0); } }
+  @keyframes miniDemo { 0%, 100% { transform: none; } 20%, 32% { transform: translate(13px, 0); } 48%, 58% { transform: translate(0, -13px); } 74%, 84% { transform: translate(-13px, 0); } }
+  @media (prefers-reduced-motion: reduce) { body.swim #stick:not(.on) i, #tutorText .ministick u { animation: none; } }
 </style>
 </head>
 <body class="start">
@@ -479,7 +515,7 @@
         <div id="phSub"></div>
         <div id="phState"></div>
         <div id="phMuts"></div>
-        <div class="ph-btns"><button id="phPause" title="{{html.148}}">❚❚</button><button id="phMusic">{{ux.music}}</button><button id="phSound">{{ux.sounds}}</button><button id="phMap" aria-pressed="false">{{ux.map}}</button><button id="phExit" class="grow">{{ux.exit}}</button></div>
+        <div class="ph-btns"><button id="phPause" title="{{html.148}}">❚❚</button><button id="phMusic">{{ux.music}}</button><button id="phSound">{{ux.sounds}}</button><button id="phMap" aria-pressed="false">{{ux.map}}</button><button id="phSide"></button><button id="phExit" class="grow">{{ux.exit}}</button></div>
       </div>
       <div hidden><div id="phGoal"></div><button id="phCodex"></button><button id="phTree"></button><button id="phWorlds"></button></div>
     </div>
@@ -491,6 +527,7 @@
     <div id="countdown" role="status"></div>
     <div id="touchBtns"><button id="tbMate" aria-label="{{html.152}}">♥</button><button id="tbAct"><b id="tbActIcon">💨</b><span id="tbActText">{{html.10}}</span></button></div>
     <div id="toasts"></div>
+    <div id="stick" aria-hidden="true"><i></i></div>
     <div id="saga" role="status"></div>
     <div id="tutor" role="status"><div id="tutorText"></div><button id="tutorSkip">{{html.11}}</button></div>
     <button id="panelBtn" aria-controls="panel" aria-expanded="false">{{html.12}}</button>
@@ -759,6 +796,7 @@
 // Все тексты игры: say('раздел.номер', подстановки…). В строке {0}, {1}… — места для подстановок.
 // Новый текст добавляйте в оба словаря под одним именем; если перевода нет, покажется русский.
 const RU = {
+  'stick.left': '🕹 Стик слева', 'stick.right': '🕹 Стик справа', 'stick.move': 'Веди пальцем, чтобы плыть', 'stick.dash': 'Хищник! Он медленный. Подпусти ближе, веди стик прочь и жми {0}',
   'saga.omen': '🌋 Вулкан просыпается…',
   'intro.1': 'Этот мир умирает.', 'intro.2': 'Далеко за морем есть Новая земля.', 'intro.3': 'Ты не дойдёшь.', 'intro.4': 'Дойдут твои дети.', 'intro.skip': 'Нажми, чтобы начать', 'path.now': 'Путь к Новой земле: глава {0} из 5', 'path.land': 'Путь к Новой земле: берег уже виден', 'path.done': 'Путь к Новой земле пройден', 'exo.title': 'Новая земля', 'exo.text': 'Вулкан губит мир, но за морем открылся светлый берег. Веди родных к свету, обходи лаву', 'exo.goal': 'Веди родных к Новой земле · рядом', 'exo.here': 'Берег! Подожди родных · рядом', 'exo.wait': 'Родные отстали — дождись их', 'fin.text': 'Они не дошли. Но они здесь.', 'win.title': '🌅 Род дошёл до Новой земли!', 'win.sub': '{0}: {1} {2} в пути. Они не дошли. Но они здесь.', 'win.came': 'Дошли: {0}', 'win.bonus': '+{0} к счёту', 'win.new': 'Новый род', 'win.where': 'Он ждёт на стартовом экране.', 'lose.title': 'Род прервался на поколении {0}', 'lose.left1': 'До Новой земли оставалась {0} глава.', 'lose.left2': 'До Новой земли оставалось {0} главы.', 'lose.left5': 'До Новой земли оставалось {0} глав.', 'lose.near': 'До Новой земли оставалось совсем немного.', 'lose.sparks': 'Из них за поход: +{0}',
   'ux.music': 'Музыка', 'ux.sounds': 'Звуки',
@@ -830,9 +868,10 @@ const RU = {
   'away.1': 'час', 'away.2': 'часа', 'away.3': 'часов', 'away.4': 'день', 'away.5': 'дня', 'away.6': 'дней', 'away.7': 'Пока тебя не было', 'away.8': 'Прошло {0}. «{1}» остановился в году {2}. Что дальше?', 'away.9': '▶ Продолжить с того же места', 'away.10': 'Или перемотать время', 'away.11': '10 лет', 'away.12': '50 лет', 'away.13': '100 лет', 'away.14': 'Сколько лет', 'away.15': 'Перемотать на столько лет', 'away.16': 'Мир проживёт эти годы без картинки: обычно 1–2 секунды на год. Остановить можно в любой момент.', 'away.17': 'Перематываю время…', 'away.18': 'Хватит', 'away.19': ' с', 'away.20': ' мин', 'away.21': 'Год {0} из {1} · осталось около {2} · существ {3}', 'away.22': 'Не удалось сохранить: ', 'away.23': '…и ещё {0}', 'away.24': 'год', 'away.25': 'года', 'away.26': 'лет', 'away.27': 'меньше года', 'away.28': 'Жизнь угасла.', 'away.29': 'уже вымер', 'away.30': 'уже изменился', 'away.31': 'слился с другим', 'away.32': '{0}{1} — год {2}{3}', 'away.33': 'Новых видов не появилось.', 'away.34': '{0}{1} — год {2}: {3}', 'away.35': 'Никто не вымер.', 'away.36': 'Год {0}', 'away.37': 'Годы прошли спокойно.', 'away.38': 'Прошло {0}', 'away.39': 'Годы {0}–{1}.{2}', 'away.40': 'травоядных', 'away.41': 'хищников', 'away.42': 'новых видов', 'away.43': 'вымерло', 'away.44': 'Появились', 'away.45': 'Вымерли', 'away.46': 'Главные события', 'away.47': '🌳 Древо жизни', 'away.48': 'Дальше',
   'start.1': 'Мир {0}', 'start.2': 'Мир', 'start.3': '· год {0}', 'start.4': '{0} · год {1}', 'start.5': '· лучший {0}', 'start.6': 'видит ночью, днём слепнет, прыгает', 'start.7': 'Откроется после победы',
   'ui.24': 'Загрузка', 'ui.25': 'Мой мир', 'ui.26': 'Мир сохранён ({0} МБ)', 'ui.27': 'Не сохранилось: ', 'ui.28': 'Сохранение', 'ui.29': 'Сохранено: {0} МБ.', 'ui.30': ' — год ', 'ui.31': 'Сделана копия «{0}». Вы продолжаете «{1}».', 'ui.32': 'Экспорт', 'ui.33': 'Файл сохранён в загрузки.', 'ui.34': 'Импорт', 'ui.35': 'Мир «{0}» добавлен в список — нажмите «Загрузить».', 'ui.36': 'Переименование', 'ui.37': 'Название изменено.', 'ui.38': 'Точно удалить?', 'ui.39': 'Удалить', 'ui.40': 'Удаление', 'ui.41': 'Мир удалён.',
-  'html.1': 'Поколение', 'html.2': '+ хищники', 'html.3': 'Показать панель', 'html.4': 'Энергия', 'html.5': 'Комфорт', 'html.6': 'Возраст', 'html.7': 'мышь / палец / WASD — плыть · пробел, двойной тап — рывок', 'html.8': '· E — спариться · P — пауза', 'html.9': 'Выйти в наблюдение', 'html.10': 'Рывок', 'html.11': 'Пропустить', 'html.12': '☰ Панель', 'html.13': 'Последний ', 'html.14': 'из рода', 'html.15': 'Живой мир эволюции: растения, травоядные и хищники с мозгами-нейросетями, климат, катастрофы, два пола.', 'html.16': '▶ Играть', 'html.17': 'сразу в жизнь: найди еду, спасись, вырасти детей', 'html.18': 'Продолжить', 'html.19': '🧬 Своё существо', 'html.20': 'гены, имя мира, зерно карты', 'html.21': '📂 Загрузить', 'html.22': 'сохранённые миры и файлы', 'html.23': '☀ Испытание дня', 'html.24': 'Ночной', 'html.25': 'Улучшения рода', 'html.26': '👁 Наблюдать за новым миром', 'html.27': 'Имя мира', 'html.28': 'Зерно', 'html.29': 'Одинаковое зерно — одинаковая карта: климат, леса, озёра. Жизнь на ней каждый раз складывается по-своему.', 'html.30': 'настроить гены и начать жизнь', 'html.31': '👁 Наблюдать', 'html.32': 'смотреть за эволюцией и управлять природой', 'html.33': '← Назад', 'html.34': '📖 Кодекс мутаций', 'html.35': 'Русский', 'html.36': 'Искры приходят за каждую законченную партию. Улучшения действуют на новые роды, в испытании дня они отключены.', 'html.37': 'Готово', 'html.38': 'Новое существо', 'html.39': '🌿 Травоядное', 'html.40': '🦷 Хищник', 'html.41': '🌙 Ночной', 'html.42': '♂ Самец', 'html.43': '♀ Самка', 'html.44': 'Очки на гены:', 'html.45': '(«−» возвращает очко)', 'html.46': 'Внешность и климат — бесплатно', 'html.47': 'Начать жизнь', 'html.48': '🌍 Миры', 'html.49': '📥 Импорт из файла', 'html.50': 'Закрыть', 'html.51': '💾 Сохранить', 'html.52': 'Сохранить копией', 'html.53': '📤 Экспорт в файл', 'html.54': '🌳 Древо жизни', 'html.55': 'Скрыть мелкие', 'html.56': 'Жизнь угасла 🌑', 'html.57': 'Начать заново', 'html.58': '🌱 Подсадить жизнь', 'html.59': 'симулятор эволюции', 'html.60': '❚❚ Пауза', 'html.61': '⛶ Мир отдельным экраном', 'html.62': '🔴 Показать хищника', 'html.63': '🎮 Играть за существо', 'html.64': 'Сейчас', 'html.65': 'Время', 'html.66': 'Пок. травоядных', 'html.67': 'Пок. хищников', 'html.68': 'Травоядных', 'html.69': 'Хищников', 'html.70': 'Поймано всего', 'html.71': 'Еды', 'html.72': 'Рождений', 'html.73': 'Смертей', 'html.74': 'Живых видов', 'html.75': 'Вымерших видов', 'html.76': 'Спариваний', 'html.77': 'Травоядные ♂ / ♀', 'html.78': 'Хищники ♂ / ♀', 'html.79': '☀️ Лето', 'html.80': '🔺 Хищники вымерли — добавить хищников (10)', 'html.81': 'Настройки', 'html.82': 'Глобальная температура', 'html.83': 'Количество еды', 'html.84': 'Сила мутаций', 'html.85': 'Стартовое число травоядных', 'html.86': 'Стартовое число хищников', 'html.87': 'оба стартовых числа применяются при перезапуске', 'html.88': 'Мозг существ', 'html.89': '🧠 Нейросеть', 'html.90': 'Инстинкты', 'html.91': 'применяется при перезапуске', 'html.92': 'Размножение', 'html.93': 'Деление', 'html.94': '⚥ Два пола', 'html.95': 'Графика', 'html.96': '✨ Красиво', 'html.97': '⚡ Быстро', 'html.98': 'при x20, при 500+ существах и сильном отдалении — упрощённо', 'html.99': '🌗 Смена дня и ночи', 'html.100': 'Силы природы', 'html.101': '☄️ Метеорит', 'html.102': '🌋 Вулкан', 'html.103': '❄️ Ледниковый период', 'html.104': '☀️ Засуха', 'html.105': '🦠 Эпидемия', 'html.106': '🎲 Случайные: выкл', 'html.107': 'Метеорит и вулкан — нажмите кнопку, затем место на поле (Esc — отмена).', 'html.108': 'Летопись', 'html.109': 'Мозг', 'html.110': '💾 Сохранить лучший мозг', 'html.111': '📄 Из файла…', 'html.112': 'Сохраняет лучших (по числу потомков) травоядное и хищника: в браузере и файлом JSON. Загрузка подсаживает по 10 копий.', 'html.113': 'Статистика', 'html.114': 'травоядные', 'html.115': 'хищники', 'html.116': 'шкала хищников — слева, травоядных — справа; вертикальные отметки — катастрофы', 'html.117': 'живых видов', 'html.118': 'вымерло (шкала слева)', 'html.119': 'охота: поимок на хищника в минуту', 'html.120': 'доля удачных атак (шкала слева)', 'html.121': 'выжили после погони хищника', 'html.122': 'украшение ♂ трав.', 'html.123': 'предпочтение ♀ трав.', 'html.124': 'украшение ♂ хищн.', 'html.125': 'предпочтение ♀ хищн.', 'html.126': 'доля самцов: травоядные', 'html.127': 'Средние гены травоядных', 'html.128': 'Средние гены хищников', 'html.129': 'Линия — среднее, полоса — разброс (±σ).', 'html.130': 'Травоядные — кружки: синие медленные, зелёно-жёлтые быстрые; ярче — лучше зрение; крупнее — больше размер.', 'html.131': 'Хищники — треугольники с малиновым свечением; оранжевее — ловчее. Хищник с тусклым контуром сыт и переваривает.', 'html.132': 'Нейросеть: входы — что существо видит в секторе зрения (цель, угроза, сородич), энергия, край мира, своя скорость; выходы — поворот и скорость. Веса наследуются с мутациями.', 'html.133': '«Выжили после погони» — доля погонь (хищник ближе 60 px гонится именно за этим травоядным), из которых оно ушло живым.', 'html.134': 'Климат: на севере (вверху) холодно, на юге жарко, пятна — тёплые оазисы и холодные горы. Чем дальше температура от комфортной (ген «теплостойкость»), тем дороже жизнь. Холодостойкие — пушистые, жаростойкие — гладкие, с большими ушами (травоядные) или гребнем (хищники). Год — лето и зима, 2 минуты при x1.', 'html.135': 'Два пола: у самцов на спине яркие пятна и гребешок (ген «украшение»), самки чуть крупнее. Готовые к спариванию ищут пару своего вида; самка выбирает из видимых самцов по гену «предпочтение»; яркого самца хищник видит издалека. Детёныши получают гены и мозг от обоих родителей. Редким видам легче найти пару, а последние особи размножаются без пары.', 'html.136': 'Клик по существу — карточка.', 'html.137': 'Пробел', 'html.138': 'пауза,', 'html.139': 'мир отдельным экраном,', 'html.140': 'вернуть панель / перестать следить.', 'html.141': 'Мини-карта: клик или перетаскивание — перейти', 'html.142': 'Приблизить (колесо мыши)', 'html.143': 'Отдалить', 'html.144': 'Весь мир', 'html.145': 'Счёт рода', 'html.146': 'Меню', 'html.147': 'Звук', 'html.148': 'Пауза (P)', 'html.149': 'Кодекс мутаций', 'html.150': 'Древо жизни', 'html.151': 'Сохранить и загрузить', 'html.152': 'Спариться', 'html.153': 'Случайное зерно', 'html.154': 'Имя рода', 'html.155': 'Название мира', 'html.156': 'Отдельный слот, к которому можно вернуться', 'html.157': 'Убрать подсветку', 'html.158': 'Скрыть короткие и малочисленные вымершие ветки', 'html.159': 'Мельче (колесо)', 'html.160': 'Крупнее (колесо)', 'html.161': 'Вся история', 'html.162': 'Закрыть панель', 'html.163': 'Перезапуск', 'html.164': 'Камера плавно перелетит к ближайшему хищнику; ещё раз — к следующему', 'html.165': 'Виды: кто от кого произошёл, кто вымер и почему',
+  'html.1': 'Поколение', 'html.2': '+ хищники', 'html.3': 'Показать панель', 'html.4': 'Энергия', 'html.5': 'Комфорт', 'html.6': 'Возраст', 'html.7': 'мышь / WASD — плыть · пробел — рывок', 'html.8': '· E — спариться · P — пауза', 'html.9': 'Выйти в наблюдение', 'html.10': 'Рывок', 'html.11': 'Пропустить', 'html.12': '☰ Панель', 'html.13': 'Последний ', 'html.14': 'из рода', 'html.15': 'Живой мир эволюции: растения, травоядные и хищники с мозгами-нейросетями, климат, катастрофы, два пола.', 'html.16': '▶ Играть', 'html.17': 'сразу в жизнь: найди еду, спасись, вырасти детей', 'html.18': 'Продолжить', 'html.19': '🧬 Своё существо', 'html.20': 'гены, имя мира, зерно карты', 'html.21': '📂 Загрузить', 'html.22': 'сохранённые миры и файлы', 'html.23': '☀ Испытание дня', 'html.24': 'Ночной', 'html.25': 'Улучшения рода', 'html.26': '👁 Наблюдать за новым миром', 'html.27': 'Имя мира', 'html.28': 'Зерно', 'html.29': 'Одинаковое зерно — одинаковая карта: климат, леса, озёра. Жизнь на ней каждый раз складывается по-своему.', 'html.30': 'настроить гены и начать жизнь', 'html.31': '👁 Наблюдать', 'html.32': 'смотреть за эволюцией и управлять природой', 'html.33': '← Назад', 'html.34': '📖 Кодекс мутаций', 'html.35': 'Русский', 'html.36': 'Искры приходят за каждую законченную партию. Улучшения действуют на новые роды, в испытании дня они отключены.', 'html.37': 'Готово', 'html.38': 'Новое существо', 'html.39': '🌿 Травоядное', 'html.40': '🦷 Хищник', 'html.41': '🌙 Ночной', 'html.42': '♂ Самец', 'html.43': '♀ Самка', 'html.44': 'Очки на гены:', 'html.45': '(«−» возвращает очко)', 'html.46': 'Внешность и климат — бесплатно', 'html.47': 'Начать жизнь', 'html.48': '🌍 Миры', 'html.49': '📥 Импорт из файла', 'html.50': 'Закрыть', 'html.51': '💾 Сохранить', 'html.52': 'Сохранить копией', 'html.53': '📤 Экспорт в файл', 'html.54': '🌳 Древо жизни', 'html.55': 'Скрыть мелкие', 'html.56': 'Жизнь угасла 🌑', 'html.57': 'Начать заново', 'html.58': '🌱 Подсадить жизнь', 'html.59': 'симулятор эволюции', 'html.60': '❚❚ Пауза', 'html.61': '⛶ Мир отдельным экраном', 'html.62': '🔴 Показать хищника', 'html.63': '🎮 Играть за существо', 'html.64': 'Сейчас', 'html.65': 'Время', 'html.66': 'Пок. травоядных', 'html.67': 'Пок. хищников', 'html.68': 'Травоядных', 'html.69': 'Хищников', 'html.70': 'Поймано всего', 'html.71': 'Еды', 'html.72': 'Рождений', 'html.73': 'Смертей', 'html.74': 'Живых видов', 'html.75': 'Вымерших видов', 'html.76': 'Спариваний', 'html.77': 'Травоядные ♂ / ♀', 'html.78': 'Хищники ♂ / ♀', 'html.79': '☀️ Лето', 'html.80': '🔺 Хищники вымерли — добавить хищников (10)', 'html.81': 'Настройки', 'html.82': 'Глобальная температура', 'html.83': 'Количество еды', 'html.84': 'Сила мутаций', 'html.85': 'Стартовое число травоядных', 'html.86': 'Стартовое число хищников', 'html.87': 'оба стартовых числа применяются при перезапуске', 'html.88': 'Мозг существ', 'html.89': '🧠 Нейросеть', 'html.90': 'Инстинкты', 'html.91': 'применяется при перезапуске', 'html.92': 'Размножение', 'html.93': 'Деление', 'html.94': '⚥ Два пола', 'html.95': 'Графика', 'html.96': '✨ Красиво', 'html.97': '⚡ Быстро', 'html.98': 'при x20, при 500+ существах и сильном отдалении — упрощённо', 'html.99': '🌗 Смена дня и ночи', 'html.100': 'Силы природы', 'html.101': '☄️ Метеорит', 'html.102': '🌋 Вулкан', 'html.103': '❄️ Ледниковый период', 'html.104': '☀️ Засуха', 'html.105': '🦠 Эпидемия', 'html.106': '🎲 Случайные: выкл', 'html.107': 'Метеорит и вулкан — нажмите кнопку, затем место на поле (Esc — отмена).', 'html.108': 'Летопись', 'html.109': 'Мозг', 'html.110': '💾 Сохранить лучший мозг', 'html.111': '📄 Из файла…', 'html.112': 'Сохраняет лучших (по числу потомков) травоядное и хищника: в браузере и файлом JSON. Загрузка подсаживает по 10 копий.', 'html.113': 'Статистика', 'html.114': 'травоядные', 'html.115': 'хищники', 'html.116': 'шкала хищников — слева, травоядных — справа; вертикальные отметки — катастрофы', 'html.117': 'живых видов', 'html.118': 'вымерло (шкала слева)', 'html.119': 'охота: поимок на хищника в минуту', 'html.120': 'доля удачных атак (шкала слева)', 'html.121': 'выжили после погони хищника', 'html.122': 'украшение ♂ трав.', 'html.123': 'предпочтение ♀ трав.', 'html.124': 'украшение ♂ хищн.', 'html.125': 'предпочтение ♀ хищн.', 'html.126': 'доля самцов: травоядные', 'html.127': 'Средние гены травоядных', 'html.128': 'Средние гены хищников', 'html.129': 'Линия — среднее, полоса — разброс (±σ).', 'html.130': 'Травоядные — кружки: синие медленные, зелёно-жёлтые быстрые; ярче — лучше зрение; крупнее — больше размер.', 'html.131': 'Хищники — треугольники с малиновым свечением; оранжевее — ловчее. Хищник с тусклым контуром сыт и переваривает.', 'html.132': 'Нейросеть: входы — что существо видит в секторе зрения (цель, угроза, сородич), энергия, край мира, своя скорость; выходы — поворот и скорость. Веса наследуются с мутациями.', 'html.133': '«Выжили после погони» — доля погонь (хищник ближе 60 px гонится именно за этим травоядным), из которых оно ушло живым.', 'html.134': 'Климат: на севере (вверху) холодно, на юге жарко, пятна — тёплые оазисы и холодные горы. Чем дальше температура от комфортной (ген «теплостойкость»), тем дороже жизнь. Холодостойкие — пушистые, жаростойкие — гладкие, с большими ушами (травоядные) или гребнем (хищники). Год — лето и зима, 2 минуты при x1.', 'html.135': 'Два пола: у самцов на спине яркие пятна и гребешок (ген «украшение»), самки чуть крупнее. Готовые к спариванию ищут пару своего вида; самка выбирает из видимых самцов по гену «предпочтение»; яркого самца хищник видит издалека. Детёныши получают гены и мозг от обоих родителей. Редким видам легче найти пару, а последние особи размножаются без пары.', 'html.136': 'Клик по существу — карточка.', 'html.137': 'Пробел', 'html.138': 'пауза,', 'html.139': 'мир отдельным экраном,', 'html.140': 'вернуть панель / перестать следить.', 'html.141': 'Мини-карта: клик или перетаскивание — перейти', 'html.142': 'Приблизить (колесо мыши)', 'html.143': 'Отдалить', 'html.144': 'Весь мир', 'html.145': 'Счёт рода', 'html.146': 'Меню', 'html.147': 'Звук', 'html.148': 'Пауза (P)', 'html.149': 'Кодекс мутаций', 'html.150': 'Древо жизни', 'html.151': 'Сохранить и загрузить', 'html.152': 'Спариться', 'html.153': 'Случайное зерно', 'html.154': 'Имя рода', 'html.155': 'Название мира', 'html.156': 'Отдельный слот, к которому можно вернуться', 'html.157': 'Убрать подсветку', 'html.158': 'Скрыть короткие и малочисленные вымершие ветки', 'html.159': 'Мельче (колесо)', 'html.160': 'Крупнее (колесо)', 'html.161': 'Вся история', 'html.162': 'Закрыть панель', 'html.163': 'Перезапуск', 'html.164': 'Камера плавно перелетит к ближайшему хищнику; ещё раз — к следующему', 'html.165': 'Виды: кто от кого произошёл, кто вымер и почему',
 };
 const EN = {
+  'stick.left': '🕹 Stick on the left', 'stick.right': '🕹 Stick on the right', 'stick.move': 'Drag your finger to swim', 'stick.dash': 'A predator! It is slow. Let it come closer, steer away and press {0}',
   'saga.omen': '🌋 The volcano is stirring…',
   'intro.1': 'This world is dying.', 'intro.2': 'Far across the sea lies the New Land.', 'intro.3': 'You will not reach it.', 'intro.4': 'Your children will.', 'intro.skip': 'Tap to begin', 'path.now': 'The way to the New Land: chapter {0} of 5', 'path.land': 'The way to the New Land: the shore is in sight', 'path.done': 'The way to the New Land is complete', 'exo.title': 'The New Land', 'exo.text': 'The volcano is destroying the world, but a bright shore has opened. Lead your family to the light and go around the lava', 'exo.goal': 'Lead your family to the New Land · nearby', 'exo.here': 'The shore! Wait for your family · nearby', 'exo.wait': 'Your family is behind — wait for them', 'fin.text': 'They never made it. But they are here.', 'win.title': '🌅 The family has reached the New Land!', 'win.sub': '{0}: {1} {2} on the way. They never made it. But they are here.', 'win.came': 'Made it: {0}', 'win.bonus': '+{0} to the score', 'win.new': 'New family', 'win.where': 'It is waiting on the start screen.', 'lose.title': 'The family ended at generation {0}', 'lose.left1': 'The New Land was {0} chapter away.', 'lose.left2': 'The New Land was {0} chapters away.', 'lose.left5': 'The New Land was {0} chapters away.', 'lose.near': 'The New Land was so very close.', 'lose.sparks': 'Including +{0} for the journey',
   'ux.music': 'Music', 'ux.sounds': 'Sounds',
@@ -904,7 +943,7 @@ const EN = {
   'away.1': 'hour', 'away.2': 'hours', 'away.3': 'hours', 'away.4': 'day', 'away.5': 'days', 'away.6': 'days', 'away.7': 'While you were away', 'away.8': '{0} passed. “{1}” stopped in year {2}. What next?', 'away.9': '▶ Continue from the same moment', 'away.10': 'Or fast-forward', 'away.11': '10 years', 'away.12': '50 years', 'away.13': '100 years', 'away.14': 'How many years', 'away.15': 'Fast-forward by this many years', 'away.16': 'The world will live these years without a picture: usually 1–2 seconds per year. You can stop at any moment.', 'away.17': 'Fast-forwarding…', 'away.18': 'Enough', 'away.19': ' s', 'away.20': ' min', 'away.21': 'Year {0} of {1} · about {2} left · creatures {3}', 'away.22': 'Could not save: ', 'away.23': '…and {0} more', 'away.24': 'year', 'away.25': 'years', 'away.26': 'years', 'away.27': 'less than a year', 'away.28': 'Life has faded away.', 'away.29': 'already extinct', 'away.30': 'already changed', 'away.31': 'merged with another', 'away.32': '{0}{1} — year {2}{3}', 'away.33': 'No new species appeared.', 'away.34': '{0}{1} — year {2}: {3}', 'away.35': 'No one went extinct.', 'away.36': 'Year {0}', 'away.37': 'The years passed quietly.', 'away.38': '{0} passed', 'away.39': 'Years {0}–{1}.{2}', 'away.40': 'herbivores', 'away.41': 'predators', 'away.42': 'new species', 'away.43': 'extinct', 'away.44': 'Appeared', 'away.45': 'Went extinct', 'away.46': 'Main events', 'away.47': '🌳 Tree of life', 'away.48': 'Next',
   'start.1': 'World {0}', 'start.2': 'World', 'start.3': '· year {0}', 'start.4': '{0} · year {1}', 'start.5': '· best {0}', 'start.6': 'sees at night, blinded by day, hops', 'start.7': 'Unlocks after a victory',
   'ui.24': 'Loading', 'ui.25': 'My world', 'ui.26': 'World saved ({0} MB)', 'ui.27': 'Not saved: ', 'ui.28': 'Saving', 'ui.29': 'Saved: {0} MB.', 'ui.30': ' — year ', 'ui.31': 'A copy “{0}” was made. You continue “{1}”.', 'ui.32': 'Export', 'ui.33': 'The file is in your downloads.', 'ui.34': 'Import', 'ui.35': 'World “{0}” was added to the list — press “Load”.', 'ui.36': 'Renaming', 'ui.37': 'Name changed.', 'ui.38': 'Really delete?', 'ui.39': 'Delete', 'ui.40': 'Deleting', 'ui.41': 'World deleted.',
-  'html.1': 'Generation', 'html.2': '+ predators', 'html.3': 'Show panel', 'html.4': 'Energy', 'html.5': 'Comfort', 'html.6': 'Age', 'html.7': 'mouse / finger / WASD — swim · space, double tap — dash', 'html.8': '· E — mate · P — pause', 'html.9': 'Switch to observing', 'html.10': 'Dash', 'html.11': 'Skip', 'html.12': '☰ Panel', 'html.13': 'Last of ', 'html.14': 'the Brood', 'html.15': 'A living world of evolution: plants, herbivores and predators with neural-net brains, climate, disasters, two sexes.', 'html.16': '▶ Play', 'html.17': 'straight into life: find food, survive, raise children', 'html.18': 'Continue', 'html.19': '🧬 Your own creature', 'html.20': 'genes, world name, map seed', 'html.21': '📂 Load', 'html.22': 'saved worlds and files', 'html.23': '☀ Daily challenge', 'html.24': 'Nightling', 'html.25': 'Family upgrades', 'html.26': '👁 Observe a new world', 'html.27': 'World name', 'html.28': 'Seed', 'html.29': 'The same seed gives the same map: climate, forests, lakes. Life on it turns out differently every time.', 'html.30': 'set up genes and start a life', 'html.31': '👁 Observe', 'html.32': 'watch evolution and control nature', 'html.33': '← Back', 'html.34': '📖 Mutation codex', 'html.35': 'Русский', 'html.36': 'Sparks come for every finished game. Upgrades work for new families and are switched off in the daily challenge.', 'html.37': 'Done', 'html.38': 'New creature', 'html.39': '🌿 Herbivore', 'html.40': '🦷 Predator', 'html.41': '🌙 Nightling', 'html.42': '♂ Male', 'html.43': '♀ Female', 'html.44': 'Gene points:', 'html.45': '(“−” gives a point back)', 'html.46': 'Looks and climate — free', 'html.47': 'Start life', 'html.48': '🌍 Worlds', 'html.49': '📥 Import from file', 'html.50': 'Close', 'html.51': '💾 Save', 'html.52': 'Save as a copy', 'html.53': '📤 Export to file', 'html.54': '🌳 Tree of life', 'html.55': 'Hide minor ones', 'html.56': 'Life has faded away 🌑', 'html.57': 'Start over', 'html.58': '🌱 Reseed life', 'html.59': 'evolution simulator', 'html.60': '❚❚ Pause', 'html.61': '⛶ Full-screen world', 'html.62': '🔴 Show a predator', 'html.63': '🎮 Play as a creature', 'html.64': 'Now', 'html.65': 'Time', 'html.66': 'Herbivore gen.', 'html.67': 'Predator gen.', 'html.68': 'Herbivores', 'html.69': 'Predators', 'html.70': 'Caught in total', 'html.71': 'Food', 'html.72': 'Births', 'html.73': 'Deaths', 'html.74': 'Living species', 'html.75': 'Extinct species', 'html.76': 'Matings', 'html.77': 'Herbivores ♂ / ♀', 'html.78': 'Predators ♂ / ♀', 'html.79': '☀️ Summer', 'html.80': '🔺 Predators died out — add predators (10)', 'html.81': 'Settings', 'html.82': 'Global temperature', 'html.83': 'Amount of food', 'html.84': 'Mutation strength', 'html.85': 'Starting herbivores', 'html.86': 'Starting predators', 'html.87': 'both starting numbers apply on restart', 'html.88': 'Creature brains', 'html.89': '🧠 Neural net', 'html.90': 'Instincts', 'html.91': 'applies on restart', 'html.92': 'Reproduction', 'html.93': 'Splitting', 'html.94': '⚥ Two sexes', 'html.95': 'Graphics', 'html.96': '✨ Pretty', 'html.97': '⚡ Fast', 'html.98': 'at x20, with 500+ creatures and when zoomed far out — simplified', 'html.99': '🌗 Day and night cycle', 'html.100': 'Forces of nature', 'html.101': '☄️ Meteor', 'html.102': '🌋 Volcano', 'html.103': '❄️ Ice age', 'html.104': '☀️ Drought', 'html.105': '🦠 Epidemic', 'html.106': '🎲 Random: off', 'html.107': 'Meteor and volcano: press the button, then a place on the field (Esc to cancel).', 'html.108': 'Chronicle', 'html.109': 'Brain', 'html.110': '💾 Save the best brain', 'html.111': '📄 From file…', 'html.112': 'Saves the best herbivore and predator (by offspring) in the browser and as a JSON file. Loading adds 10 copies of each.', 'html.113': 'Statistics', 'html.114': 'herbivores', 'html.115': 'predators', 'html.116': 'predator scale on the left, herbivore scale on the right; vertical marks are disasters', 'html.117': 'living species', 'html.118': 'extinct (left scale)', 'html.119': 'hunting: catches per predator per minute', 'html.120': 'share of successful attacks (left scale)', 'html.121': 'survived a predator chase', 'html.122': 'ornament ♂ herb.', 'html.123': 'preference ♀ herb.', 'html.124': 'ornament ♂ pred.', 'html.125': 'preference ♀ pred.', 'html.126': 'share of males: herbivores', 'html.127': 'Average herbivore genes', 'html.128': 'Average predator genes', 'html.129': 'The line is the average, the band is the spread (±σ).', 'html.130': 'Herbivores are round: blue are slow, green-yellow are fast; brighter — better vision; larger — bigger size.', 'html.131': 'Predators are triangles with a crimson glow; more orange — more agile. A predator with a dim outline is full and digesting.', 'html.132': 'Neural net: inputs are what a creature sees in its field of view (target, danger, kin), energy, the edge of the world, its own speed; outputs are turn and speed. Weights are inherited with mutations.', 'html.133': '“Survived a chase” is the share of chases (a predator within 60 px going for this very herbivore) from which it got away alive.', 'html.134': 'Climate: cold in the north (top), hot in the south, patches are warm oases and cold mountains. The farther the temperature is from comfortable (the “heat tolerance” gene), the more life costs. Cold-hardy ones are fluffy, heat-hardy ones are sleek with big ears (herbivores) or a crest (predators). A year is summer and winter, 2 minutes at x1.', 'html.135': 'Two sexes: males have bright spots and a crest on their backs (the “ornament” gene), females are slightly larger. Those ready to mate look for a partner of their species; a female chooses among the males she sees by her “preference” gene; a predator sees a bright male from afar. Babies get genes and brains from both parents. Rare species find mates more easily, and the very last ones breed without a mate.', 'html.136': 'Click a creature to see its card.', 'html.137': 'Space', 'html.138': 'pause,', 'html.139': 'full-screen world,', 'html.140': 'bring back the panel / stop following.', 'html.141': 'Minimap: click or drag to move', 'html.142': 'Zoom in (mouse wheel)', 'html.143': 'Zoom out', 'html.144': 'Whole world', 'html.145': 'Family score', 'html.146': 'Menu', 'html.147': 'Sound', 'html.148': 'Pause (P)', 'html.149': 'Mutation codex', 'html.150': 'Tree of life', 'html.151': 'Save and load', 'html.152': 'Mate', 'html.153': 'Random seed', 'html.154': 'Family name', 'html.155': 'World name', 'html.156': 'A separate slot you can return to', 'html.157': 'Remove highlight', 'html.158': 'Hide short and small extinct branches', 'html.159': 'Smaller (wheel)', 'html.160': 'Larger (wheel)', 'html.161': 'Whole history', 'html.162': 'Close panel', 'html.163': 'Restart', 'html.164': 'The camera glides to the nearest predator; press again for the next one', 'html.165': 'Species: who came from whom, who died out and why',
+  'html.1': 'Generation', 'html.2': '+ predators', 'html.3': 'Show panel', 'html.4': 'Energy', 'html.5': 'Comfort', 'html.6': 'Age', 'html.7': 'mouse / WASD — swim · space — dash', 'html.8': '· E — mate · P — pause', 'html.9': 'Switch to observing', 'html.10': 'Dash', 'html.11': 'Skip', 'html.12': '☰ Panel', 'html.13': 'Last of ', 'html.14': 'the Brood', 'html.15': 'A living world of evolution: plants, herbivores and predators with neural-net brains, climate, disasters, two sexes.', 'html.16': '▶ Play', 'html.17': 'straight into life: find food, survive, raise children', 'html.18': 'Continue', 'html.19': '🧬 Your own creature', 'html.20': 'genes, world name, map seed', 'html.21': '📂 Load', 'html.22': 'saved worlds and files', 'html.23': '☀ Daily challenge', 'html.24': 'Nightling', 'html.25': 'Family upgrades', 'html.26': '👁 Observe a new world', 'html.27': 'World name', 'html.28': 'Seed', 'html.29': 'The same seed gives the same map: climate, forests, lakes. Life on it turns out differently every time.', 'html.30': 'set up genes and start a life', 'html.31': '👁 Observe', 'html.32': 'watch evolution and control nature', 'html.33': '← Back', 'html.34': '📖 Mutation codex', 'html.35': 'Русский', 'html.36': 'Sparks come for every finished game. Upgrades work for new families and are switched off in the daily challenge.', 'html.37': 'Done', 'html.38': 'New creature', 'html.39': '🌿 Herbivore', 'html.40': '🦷 Predator', 'html.41': '🌙 Nightling', 'html.42': '♂ Male', 'html.43': '♀ Female', 'html.44': 'Gene points:', 'html.45': '(“−” gives a point back)', 'html.46': 'Looks and climate — free', 'html.47': 'Start life', 'html.48': '🌍 Worlds', 'html.49': '📥 Import from file', 'html.50': 'Close', 'html.51': '💾 Save', 'html.52': 'Save as a copy', 'html.53': '📤 Export to file', 'html.54': '🌳 Tree of life', 'html.55': 'Hide minor ones', 'html.56': 'Life has faded away 🌑', 'html.57': 'Start over', 'html.58': '🌱 Reseed life', 'html.59': 'evolution simulator', 'html.60': '❚❚ Pause', 'html.61': '⛶ Full-screen world', 'html.62': '🔴 Show a predator', 'html.63': '🎮 Play as a creature', 'html.64': 'Now', 'html.65': 'Time', 'html.66': 'Herbivore gen.', 'html.67': 'Predator gen.', 'html.68': 'Herbivores', 'html.69': 'Predators', 'html.70': 'Caught in total', 'html.71': 'Food', 'html.72': 'Births', 'html.73': 'Deaths', 'html.74': 'Living species', 'html.75': 'Extinct species', 'html.76': 'Matings', 'html.77': 'Herbivores ♂ / ♀', 'html.78': 'Predators ♂ / ♀', 'html.79': '☀️ Summer', 'html.80': '🔺 Predators died out — add predators (10)', 'html.81': 'Settings', 'html.82': 'Global temperature', 'html.83': 'Amount of food', 'html.84': 'Mutation strength', 'html.85': 'Starting herbivores', 'html.86': 'Starting predators', 'html.87': 'both starting numbers apply on restart', 'html.88': 'Creature brains', 'html.89': '🧠 Neural net', 'html.90': 'Instincts', 'html.91': 'applies on restart', 'html.92': 'Reproduction', 'html.93': 'Splitting', 'html.94': '⚥ Two sexes', 'html.95': 'Graphics', 'html.96': '✨ Pretty', 'html.97': '⚡ Fast', 'html.98': 'at x20, with 500+ creatures and when zoomed far out — simplified', 'html.99': '🌗 Day and night cycle', 'html.100': 'Forces of nature', 'html.101': '☄️ Meteor', 'html.102': '🌋 Volcano', 'html.103': '❄️ Ice age', 'html.104': '☀️ Drought', 'html.105': '🦠 Epidemic', 'html.106': '🎲 Random: off', 'html.107': 'Meteor and volcano: press the button, then a place on the field (Esc to cancel).', 'html.108': 'Chronicle', 'html.109': 'Brain', 'html.110': '💾 Save the best brain', 'html.111': '📄 From file…', 'html.112': 'Saves the best herbivore and predator (by offspring) in the browser and as a JSON file. Loading adds 10 copies of each.', 'html.113': 'Statistics', 'html.114': 'herbivores', 'html.115': 'predators', 'html.116': 'predator scale on the left, herbivore scale on the right; vertical marks are disasters', 'html.117': 'living species', 'html.118': 'extinct (left scale)', 'html.119': 'hunting: catches per predator per minute', 'html.120': 'share of successful attacks (left scale)', 'html.121': 'survived a predator chase', 'html.122': 'ornament ♂ herb.', 'html.123': 'preference ♀ herb.', 'html.124': 'ornament ♂ pred.', 'html.125': 'preference ♀ pred.', 'html.126': 'share of males: herbivores', 'html.127': 'Average herbivore genes', 'html.128': 'Average predator genes', 'html.129': 'The line is the average, the band is the spread (±σ).', 'html.130': 'Herbivores are round: blue are slow, green-yellow are fast; brighter — better vision; larger — bigger size.', 'html.131': 'Predators are triangles with a crimson glow; more orange — more agile. A predator with a dim outline is full and digesting.', 'html.132': 'Neural net: inputs are what a creature sees in its field of view (target, danger, kin), energy, the edge of the world, its own speed; outputs are turn and speed. Weights are inherited with mutations.', 'html.133': '“Survived a chase” is the share of chases (a predator within 60 px going for this very herbivore) from which it got away alive.', 'html.134': 'Climate: cold in the north (top), hot in the south, patches are warm oases and cold mountains. The farther the temperature is from comfortable (the “heat tolerance” gene), the more life costs. Cold-hardy ones are fluffy, heat-hardy ones are sleek with big ears (herbivores) or a crest (predators). A year is summer and winter, 2 minutes at x1.', 'html.135': 'Two sexes: males have bright spots and a crest on their backs (the “ornament” gene), females are slightly larger. Those ready to mate look for a partner of their species; a female chooses among the males she sees by her “preference” gene; a predator sees a bright male from afar. Babies get genes and brains from both parents. Rare species find mates more easily, and the very last ones breed without a mate.', 'html.136': 'Click a creature to see its card.', 'html.137': 'Space', 'html.138': 'pause,', 'html.139': 'full-screen world,', 'html.140': 'bring back the panel / stop following.', 'html.141': 'Minimap: click or drag to move', 'html.142': 'Zoom in (mouse wheel)', 'html.143': 'Zoom out', 'html.144': 'Whole world', 'html.145': 'Family score', 'html.146': 'Menu', 'html.147': 'Sound', 'html.148': 'Pause (P)', 'html.149': 'Mutation codex', 'html.150': 'Tree of life', 'html.151': 'Save and load', 'html.152': 'Mate', 'html.153': 'Random seed', 'html.154': 'Family name', 'html.155': 'World name', 'html.156': 'A separate slot you can return to', 'html.157': 'Remove highlight', 'html.158': 'Hide short and small extinct branches', 'html.159': 'Smaller (wheel)', 'html.160': 'Larger (wheel)', 'html.161': 'Whole history', 'html.162': 'Close panel', 'html.163': 'Restart', 'html.164': 'The camera glides to the nearest predator; press again for the next one', 'html.165': 'Species: who came from whom, who died out and why',
 };
 const LANG_KEY = 'mirPesochnica.lang';
 const LANG = (() => {
@@ -5229,13 +5268,17 @@ try { Music.on = (localStorage.getItem(MUSIC_KEY) || localStorage.getItem(SOUND_
 document.addEventListener('visibilitychange', () => Music.hidden(document.visibilityState === 'hidden'));
 
 /* ============================= PlayerBrain ========================== */
-// «Мозг» игрока: куда плыть — от мыши, пальца или клавиш. Еда — касанием, атака — по клику/пробелу.
+// «Мозг» игрока: куда плыть — от мыши, стика (Stick) или клавиш. Еда — касанием, атака — по клику/пробелу.
 const PlayerBrain = {
   decide(c, world) {
     const I = Game.input, tick = world.tick;
     let angle = c.angle, throttle = 0;
     if (I.mode === 'keys' && (I.kx || I.ky)) { angle = Math.atan2(I.ky, I.kx); throttle = 1; }
-    else if ((I.mode === 'aim' || I.mode === 'touch') && I.aim) {
+    else if (I.mode === 'stick') {           // рывок — полным ходом в сторону стика; без стика — туда, куда смотрит существо
+      const S = I.stick, dash = tick < Math.max(c.dashUntil || 0, c.leapUntil || 0);
+      if (S.k > 0) { angle = S.a; throttle = dash ? 1 : S.k; } else if (dash && S.free) throttle = 1;
+    }
+    else if (I.mode === 'aim' && I.aim) {
       const dx = I.aim.x - c.x, dy = I.aim.y - c.y, d = Math.hypot(dx, dy);
       if (d > c.ph.radius) { angle = Math.atan2(dy, dx); throttle = clamp((d - c.ph.radius) / 55, 0.2, 1); }
     }
@@ -5517,16 +5560,17 @@ const News = {
 const TUTOR_KEY = 'mirPesochnica.tutorDone';
 const TUTOR = [
   { icon: '🌿', limit: 40, min: 7, text: () => say('tutor.1'), need: 12, val: L => Math.min(12, Game.player.eaten - L.eaten) },
-  { icon: '💨', limit: 20, text: () => `${say('tutor.4', TOUCH_UI.matches ? say('tutor.2') : say('tutor.3'))}` },
+  { icon: '💨', limit: 20, text: () => Stick.on() ? say('stick.dash', say('tutor.2')) : `${say('tutor.4', TOUCH_UI.matches ? say('tutor.2') : say('tutor.3'))}` },
   { icon: '♥', limit: 45, text: () => `${say('tutor.5', TOUCH_UI.matches ? '«♥»' : 'E')}` },
   { icon: '🐣', limit: 14, text: () => Game.life.kids ? `${say('tutor.6', Family.list().join(', '))}` : say('tutor.7') },
 ];
 Family.list = () => world.creatures.filter(c => Family.child(c)).slice(0, 4).map(c => c.fam.n);
 const Tutor = {
-  mate: null, key: '',
+  mate: null, key: '', swam: 0,      // swam — сколько тиков игрок уже вёл стик: сначала учим плыть
+  swim() { return this.on() && Game.dyn.tut === 0 && Stick.on() && this.swam < 60; },
   on() { return Game.active && !!Game.dyn && Game.dyn.tut >= 0; },
   seen() { try { return !!localStorage.getItem(TUTOR_KEY); } catch (e) { return false; } },
-  start() { Game.dyn.tut = 0; Game.dyn.tutT = world.tick; this.mate = null; this.key = ''; this.render(); },
+  start() { Game.dyn.tut = 0; Game.dyn.tutT = world.tick; this.mate = null; this.key = ''; this.swam = 0; this.render(); },
   next() {
     const D = Game.dyn; D.tut++; D.tutT = world.tick; this.mate = null;
     if (D.tut >= TUTOR.length) return this.finish();
@@ -5573,6 +5617,7 @@ const Tutor = {
       c.cooldown = 0; if (!p || on && world.tick - D.tutT > 480 || !on || Math.hypot(c.x - p.x, c.y - p.y) > 330) { c.alive = false; PlayerRules.chase.delete(c.id); const l = world.creatures.pop(); if (l !== c) world.creatures[i] = l; }
     }
     if (!on || !p) return;
+    if (Game.input.mode === 'stick' && Game.input.stick.k > 0) this.swam++;
     const T = TUTOR[D.tut], late = world.tick - D.tutT > T.limit * 60;
     if (D.tut === 0 && (late || (T.val(Game.life) >= T.need && world.tick - D.tutT > T.min * 60))) this.next();
     else if (D.tut === 1 && late) this.next();
@@ -5591,8 +5636,8 @@ const Tutor = {
     return true;
   },
   render() {
-    const on = this.on(), D = Game.dyn, T = on && TUTOR[D.tut], html = !on ? '' : `<b>${T.icon}</b><span>${esc(T.text())}${T.need ? ` <em>${T.val(Game.life)}/${T.need}</em>` : ''}<i>${TUTOR.map((_, i) => i < D.tut ? '●' : i === D.tut ? '◉' : '○').join(' ')}</i></span>`;
-    document.body.classList.toggle('tutor', on);
+    const on = this.on(), swim = this.swim(), D = Game.dyn, T = on && TUTOR[D.tut], html = !on ? '' : `${swim ? '<span class="ministick"><u></u></span>' : `<b>${T.icon}</b>`}<span>${esc(swim ? say('stick.move') : T.text())}${T.need && !swim ? ` <em>${T.val(Game.life)}/${T.need}</em>` : ''}<i>${TUTOR.map((_, i) => i < D.tut ? '●' : i === D.tut ? '◉' : '○').join(' ')}</i></span>`;
+    document.body.classList.toggle('tutor', on); document.body.classList.toggle('swim', swim);
     if (html !== this.key) { this.key = html; $('tutorText').innerHTML = html; }
   },
 };
@@ -6764,7 +6809,7 @@ const MUT_ART = {
 const DASH_KEY = 'mirPesochnica.dashOk', MAP_KEY = 'mirPesochnica.minimap';
 const DYN_KEY = 'mirPesochnica.dynasties', PRED_KEY = 'mirPesochnica.predOpen';
 const CONFIG_START = {}; for (const k of ['mutation', 'foodPerSecond', 'startCount', 'startPredators', 'globalTemp', 'brainMode', 'reproMode']) CONFIG_START[k] = CONFIG[k];   // обычные правила — для «Играть»
-const TOUCH_UI = matchMedia('(max-width: 760px), (max-height: 500px), (pointer: coarse)');   // показаны кнопки для пальца (то же условие — в CSS)
+const TOUCH_MQ = matchMedia('(max-width: 760px), (max-height: 500px), (pointer: coarse)'), TOUCH_UI = { get matches() { return TOUCH_MQ.matches || document.body.classList.contains('touch'); } };   // показаны кнопки для пальца (то же условие — в CSS)
 function roman(n) {
   const r = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
   let s = ''; for (const [v, t] of r) while (n >= v) { s += t; n -= v; } return s;
@@ -6784,7 +6829,7 @@ const GOALS = {
 const Game = {
   active: false, player: null, dyn: null, life: null, goal: null, targets: {}, lastChased: -1e9, chasers: new Set(), seenWild: new Set(),
   seasonSign: 0, winterDone: -1, toastAt: {},
-  input: { held: new Set(), kx: 0, ky: 0, mode: 'none', mouse: null, aim: null, attack: false, touching: false, lastTap: 0, lastTapX: 0, lastTapY: 0 },
+  input: { held: new Set(), kx: 0, ky: 0, mode: 'none', mouse: null, aim: null, attack: false, stick: { k: 0, a: 0, free: false } },   // stick: k — ход 0…1, a — направление, free — рывок нажат без стика
 
   // ---------- экраны ----------
   showStart() {
@@ -7135,8 +7180,7 @@ const Game = {
     camPad.on = this.active && !!this.player;
     if (!this.active) return;
     const I = this.input, c = this.player;
-    if (I.mouse && (I.mode === 'aim' || (I.mode === 'touch' && I.touching))) I.aim = renderer.toWorld(I.mouse.sx, I.mouse.sy, state.cam);
-    else if (I.mode === 'touch') I.aim = null;
+    if (I.mouse && I.mode === 'aim') I.aim = renderer.toWorld(I.mouse.sx, I.mouse.sy, state.cam);
     if (!c) return;
     renderer.lowEnergy = clamp((0.3 - c.energy / c.ph.maxEnergy) / 0.25, 0, 1);
     if (state.frame % 8 === 0) this.scan(c);
@@ -7321,7 +7365,7 @@ const Game = {
       ctx.fillStyle = '#fff'; ctx.font = `bold ${Math.round(19 * k)}px system-ui, sans-serif`; ctx.fillText('!', s.x, y + 1); ctx.font = '13px system-ui, sans-serif';
     }
     // метки у края не прячутся под панелью и кнопками телефона
-    const M = 34, side = innerHeight <= 500, L = M, U = side ? 78 : NARROW.matches ? 120 : M, D = side ? 118 : TOUCH_UI.matches ? 134 : M;
+    const M = 34, side = innerHeight <= 500, L = M, U = Math.max(side ? 78 : NARROW.matches ? 120 : M, Stick.on() && Stick.U ? Stick.U + 32 : 0), D = side ? 118 : TOUCH_UI.matches ? (Stick.on() && STICK_BIG.matches ? 166 : 134) : M;
     for (const [o, col, icon] of marks) {
       const s = toS(o.x, o.y);
       if (s.x > L && s.x < w - M && s.y > U && s.y < h - D) {
@@ -7446,32 +7490,81 @@ world.events.on('catastrophe', e => {
   Game.toast('☄ ' + text, 'bad', null, 0, { meteor: '☄', volcano: '🌋', ice: '❄', drought: '🏜', epidemic: '🦠' }[e.type] || '☄'); Sfx.boom();
 });
 
-// ---- ввод мышью / пальцем ----
+// ---- плавающий стик: появляется под пальцем в любом месте поля, пока не трогают — бледный контур внизу ----
+const SIDE_KEY = 'mirPesochnica.stickSide', STICK_BIG = matchMedia('(min-width: 700px) and (min-height: 700px)'), COARSE = matchMedia('(pointer: coarse)');
+const Stick = {
+  DEAD: 0.12, FULL: 0.7,          // мёртвая зона и полный ход — в долях радиуса
+  id: null, bx: 0, by: 0, U: 0,   // палец, который ведёт; центр основания; нижний край верхних панелей (для стрелок)
+  R() { return STICK_BIG.matches ? 75 : 60; },
+  on() { return document.body.classList.contains('touch'); },
+  enable() { if (this.on()) return; document.body.classList.add('touch'); this.layout(); Tutor.render(); },
+  down(e) {
+    if (this.id !== null) { if (!e.isPrimary) return; this.release(); }      // второй палец стик не сбивает; единственный палец — значит, конец прошлого касания потерялся
+    const r = canvas.getBoundingClientRect(); this.id = e.pointerId; this.bx = e.clientX - r.left; this.by = e.clientY - r.top;
+    Game.input.mode = 'stick'; Game.input.stick.free = false;
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    $('stick').classList.add('on'); this.move(e);
+  },
+  move(e) {
+    if (e.pointerId !== this.id) return;
+    const r = canvas.getBoundingClientRect(), R = this.R(), S = Game.input.stick, x = e.clientX - r.left, y = e.clientY - r.top;
+    let dx = x - this.bx, dy = y - this.by, d = Math.hypot(dx, dy);
+    if (d > R) { const q = 1 - R / d; this.bx += dx * q; this.by += dy * q; dx -= dx * q; dy -= dy * q; d = R; }      // основание едет за пальцем
+    S.k = clamp((d / R - this.DEAD) / (this.FULL - this.DEAD), 0, 1); if (S.k > 0) S.a = Math.atan2(dy, dx);
+    Game.input.mode = 'stick';
+    $('stick').style.transform = `translate(${this.bx - R}px, ${this.by - R}px)`; $('stick').firstElementChild.style.transform = `translate(${dx}px, ${dy}px)`;
+  },
+  release() {
+    const S = Game.input.stick; this.id = null; S.k = 0; S.free = false;
+    $('stick').classList.remove('on'); $('stick').style.transform = ''; if ($('stick').firstElementChild) $('stick').firstElementChild.style.transform = '';
+  },
+  side(flip) {
+    let v = 'left'; try { v = localStorage.getItem(SIDE_KEY) === 'right' ? 'right' : 'left'; if (flip) localStorage.setItem(SIDE_KEY, v = v === 'left' ? 'right' : 'left'); } catch (e) { if (flip) v = document.body.classList.contains('lefty') ? 'left' : 'right'; }
+    document.body.classList.toggle('lefty', v === 'right'); $('phSide').textContent = say('stick.' + v);
+  },
+  // сообщения идут под верхней панелью, следующее — под подсказкой обучения
+  layout() {
+    if (!this.on()) return;
+    const t = stage.getBoundingClientRect().top, low = id => { const b = $(id).getBoundingClientRect(); return b.height ? b.bottom - t : 0; }, hud = low('playerHud'), nar = NARROW.matches;
+    const a = nar ? hud + 8 : ($('playerHud').offsetTop || 12); stage.style.setProperty('--msg', a + 'px');
+    const tut = low('tutor'); stage.style.setProperty('--msg2', (tut ? tut + 8 : a) + 'px'); this.U = Math.max(nar ? hud : 0, tut);
+  },
+};
+{
+  const end = e => { if (e.pointerId === Stick.id) Stick.release(); }, drop = () => { if (Stick.id !== null) Stick.release(); };
+  for (const k of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(k, end);
+  for (const k of ['touchend', 'touchcancel']) window.addEventListener(k, e => { if (!e.touches.length) drop(); });
+  for (const k of ['blur', 'pagehide', 'orientationchange']) window.addEventListener(k, drop);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') drop(); });
+  let tall = innerHeight > innerWidth; window.addEventListener('resize', () => { const q = innerHeight > innerWidth; if (q !== tall) { tall = q; drop(); } Stick.layout(); });
+  // браузер не мешает: без лупы, выделения, меню по долгому нажатию и щипка. В «Лаборатории» всё по-прежнему
+  for (const id of ['world', 'tbMate', 'tbAct']) $(id).addEventListener('touchstart', e => { if (Game.active && e.cancelable) e.preventDefault(); }, { passive: false });
+  document.addEventListener('contextmenu', e => { if (Game.active && e.pointerType !== 'mouse' && Stick.on() && e.target.tagName !== 'INPUT') e.preventDefault(); });
+  for (const k of ['gesturestart', 'gesturechange']) document.addEventListener(k, e => { if (Game.active) e.preventDefault(); }, { passive: false });
+  window.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') Stick.enable(); }, true);
+  const seen = new ResizeObserver(() => Stick.layout()); seen.observe($('playerHud')); seen.observe($('tutor'));
+  COARSE.addEventListener('change', () => { if (COARSE.matches) Stick.enable(); });
+  $('phSide').onclick = () => { Stick.release(); Stick.side(true); };
+  Stick.side(false); if (COARSE.matches) Stick.enable();
+}
+
+// ---- ввод мышью ----
 canvas.addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch') { Stick.move(e); return; }
   if (!Game.active) return;
   const r = canvas.getBoundingClientRect(), I = Game.input;
   I.mouse = { sx: e.clientX - r.left, sy: e.clientY - r.top };
-  if (e.pointerType === 'touch') { if (I.touching) I.mode = 'touch'; }
-  else if (!I.held.size) I.mode = 'aim';
+  if (!I.held.size) I.mode = 'aim';
 });
 canvas.addEventListener('pointerdown', e => {
   if (!Game.active) return;
   Sfx.init();
-  const r = canvas.getBoundingClientRect(), I = Game.input, sx = e.clientX - r.left, sy = e.clientY - r.top;
-  I.mouse = { sx, sy };
-  if (e.pointerType === 'touch') {
-    const now = performance.now();
-    if (now - I.lastTap < 320 && Math.hypot(sx - I.lastTapX, sy - I.lastTapY) < 60) Game.action();   // двойной тап — рывок / атака
-    I.lastTap = now; I.lastTapX = sx; I.lastTapY = sy;
-    I.touching = true; I.mode = 'touch';
-    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
-  } else {
-    I.mode = 'aim';
-    if (e.button === 0 && Game.player && Game.player.species === 'pred') I.attack = true;
-  }
+  if (e.pointerType === 'touch') { Stick.down(e); return; }
+  const r = canvas.getBoundingClientRect(), I = Game.input;
+  I.mouse = { sx: e.clientX - r.left, sy: e.clientY - r.top };
+  I.mode = 'aim';
+  if (e.button === 0 && Game.player && Game.player.species === 'pred') I.attack = true;
 });
-const touchEnd = e => { if (e.pointerType === 'touch') { Game.input.touching = false; Game.input.aim = null; } };
-canvas.addEventListener('pointerup', touchEnd); canvas.addEventListener('pointercancel', touchEnd);
 canvas.addEventListener('pointerleave', e => { if (Game.active && e.pointerType !== 'touch' && Game.input.mode === 'aim') Game.input.aim = null, Game.input.mouse = null; });
 window.addEventListener('keyup', e => { if (Game.active) Game.onKey(e, false); });
 window.addEventListener('blur', () => { Game.input.held.clear(); Game.input.kx = Game.input.ky = 0; });
@@ -7479,7 +7572,7 @@ window.addEventListener('blur', () => { Game.input.held.clear(); Game.input.kx =
 // ---- крупные кнопки: срабатывают по нажатию, палец на поле при этом продолжает вести ----
 for (const [id, fn] of [['tbMate', () => Game.mate()], ['tbAct', () => Game.action()]]) {
   const b = $(id), go = () => { if (!Game.active || state.paused) return; Sfx.init(); fn(); if (Game.player) Game.touchHud(Game.player); };
-  b.addEventListener('pointerdown', e => { e.preventDefault(); if (e.button === 0) go(); });
+  b.addEventListener('pointerdown', e => { e.preventDefault(); if (e.button !== 0) return; if (e.pointerType === 'touch') { Game.input.mode = 'stick'; Game.input.stick.free = !Game.input.stick.k; } go(); });
   b.addEventListener('mousedown', e => e.preventDefault());           // не забирать фокус у игры
   b.addEventListener('contextmenu', e => e.preventDefault());
   b.addEventListener('click', e => { if (e.detail === 0) go(); });    // клавиатура и экранный диктор
@@ -8104,7 +8197,7 @@ const Saves = {
     // род игрока
     const g = r.game;
     for (const k of ['dyn', 'life', 'goal', 'lastChased', 'chasers', 'seenWild', 'seasonSign', 'winterDone']) G[k] = g[k];
-    G.targets = {}; G.input.held.clear(); G.input.kx = G.input.ky = 0; G.input.attack = false; M.hudKey = '';
+    G.targets = {}; G.input.held.clear(); G.input.kx = G.input.ky = 0; G.input.attack = false; Stick.release(); M.hudKey = '';
     document.body.classList.toggle('playing', !!g.active); setWorldOnly(!!g.active);
     if (g.active) {
       G.active = true; G.lastDead = g.lastDead; setPaused(true); renderer.player = G.player = g.player;
